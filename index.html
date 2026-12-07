@@ -311,8 +311,19 @@ section{padding:88px 0}
 .scroll-hint{font:500 .75rem/1 var(--mono);color:#93a3bb;letter-spacing:.08em;margin-top:12px}
 
 /* blog */
-.posts{display:grid;gap:16px}
-@media(min-width:768px){.posts{grid-template-columns:repeat(3,1fr)}}
+.blog-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.blog-top .sec-head{margin-bottom:0}
+.carousel-nav{display:flex;align-items:center;gap:10px}
+.carousel-nav .count{font:500 .78rem/1 var(--mono);color:var(--mute);letter-spacing:.06em;margin-right:6px;white-space:nowrap}
+.carousel-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--ink-2);color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s,opacity .2s}
+.carousel-btn:hover:not(:disabled){border-color:var(--rose);color:var(--rose)}
+.carousel-btn:disabled{opacity:.35;cursor:default}
+.carousel-btn svg{width:20px;height:20px}
+.posts{display:grid;grid-auto-flow:column;grid-auto-columns:85%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:8px 2px 16px;margin:-8px -2px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+@media(min-width:768px){.posts{grid-auto-columns:calc(50% - 8px)}}
+@media(min-width:1100px){.posts{grid-auto-columns:calc(33.333% - 11px)}}
+.posts:focus-visible{outline:3px solid var(--bourbon);outline-offset:4px;border-radius:var(--r)}
+.post{scroll-snap-align:start}
 .post{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:var(--r);border:1px solid var(--line);text-decoration:none;color:var(--cream);transition:border-color .25s,transform .25s}
 .post:hover{border-color:var(--rose);transform:translateY(-4px);color:var(--cream)}
 .post .meta{font:500 .74rem/1 var(--mono);color:var(--bourbon);letter-spacing:.08em;text-transform:uppercase}
@@ -690,20 +701,27 @@ footer a:hover{color:var(--rose)}
   <!-- BLOG -->
   <section id="blog" aria-labelledby="blog-title">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">Free advice</p>
-        <h2 id="blog-title">Things I wish more <em>businesses knew.</em></h2>
+      <div class="blog-top">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Free advice</p>
+          <h2 id="blog-title">Things I wish more <em>businesses knew.</em></h2>
+        </div>
+        <div class="carousel-nav">
+          <span class="count" id="posts-count" aria-hidden="true"></span>
+          <button class="carousel-btn" type="button" data-dir="-1" aria-controls="posts" aria-label="Previous articles" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="carousel-btn" type="button" data-dir="1" aria-controls="posts" aria-label="Next articles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
-      <div class="posts">
-        <a class="post reveal" href="blog-ads-in-ai-answers-2027.html"><span class="meta">Paid + AI · 5 min</span><h3>Ads Have Entered the AI Answer: What ChatGPT and Google AI Mode Ads Mean for You</h3><p>ChatGPT Ads hit a $1B run rate in under 200 days. What small businesses should know, and how to tell if you’re ready.</p><span class="more" aria-hidden="true">Read →</span></a>
-        <a class="post reveal" href="blog-human-made-trust-2027.html"><span class="meta">Brand &amp; Trust · 5 min</span><h3>Human-Made Is the New Premium: How to Win Trust When Everyone Sounds Like AI</h3><p>People say AI-generated marketing makes them trust brands less. Why being real is your edge, and how to use AI without losing it.</p><span class="more" aria-hidden="true">Read →</span></a>
-        <a class="post reveal" href="blog-ada-title-ii-2027-deadline.html"><span class="meta">Accessibility · 5 min</span><h3>The April 2027 Accessibility Deadline: What Public Entities and Their Vendors Need to Know</h3><p>WCAG 2.1 AA by April 26, 2027. Who’s covered, the pending lawsuit, and why it’s a finish line you can reach.</p><span class="more" aria-hidden="true">Read →</span></a>
-        <a class="post reveal" href="blog-agentic-search-2027.html"><span class="meta">AI Search · 2027 · 5 min</span><h3>Agentic Search Is Here: How to Get Chosen When AI Agents Do the Shopping</h3><p>AI agents now compare, book, and buy for customers. What Google’s new agentic search means for your business, plus a readiness checklist.</p><span class="more" aria-hidden="true">Read →</span></a>
-        <a class="post reveal" href="blog-organic-vs-paid-aeo.html"><span class="meta">SEO + Paid · 5 min</span><h3>Organic vs. Paid in 2026: How to Get Found Now That AEO Is on the Rise</h3><p>AI Overviews cut organic clicks while paid gets a lift. How to split your budget, with real 2026 CTR data.</p><span class="more" aria-hidden="true">Read →</span></a>
-        <a class="post reveal" href="blog-ai-job-market.html"><span class="meta">AI &amp; Work · 5 min</span><h3>How AI Is Changing the Job Market (and What It Means for Your Team)</h3><p>The 2026 data behind the headlines, which skills are rising, and a five-step plan to prepare your team.</p><span class="more" aria-hidden="true">Read →</span></a>
-        <a class="post reveal" href="blog-wcag-compliance-cost.html"><span class="meta">Accessibility · 8 min</span><h3>What WCAG Compliance Actually Costs Small Businesses</h3><p>ADA lawsuits targeting small business websites are rising. What to know before it becomes your problem.</p><span class="more" aria-hidden="true">Read →</span></a>
-        <a class="post reveal" href="blog-google-ads-not-converting.html"><span class="meta">Paid Media · 7 min</span><h3>Why Your Google Ads Aren’t Converting (It’s Probably Not the Ad)</h3><p>Most paid media problems start long before someone clicks. A landing page audit checklist for better ROAS.</p><span class="more" aria-hidden="true">Read →</span></a>
-        <a class="post reveal" href="blog-higher-ed-seo-strategy.html"><span class="meta">SEO · 7 min</span><h3>The SEO Strategy Behind a Top-Ranked University Graduate Program</h3><p>How technical SEO, content strategy, and accessibility drove qualified enrollment traffic.</p><span class="more" aria-hidden="true">Read →</span></a>
+      <div class="posts" id="posts" role="region" aria-label="Blog articles, scroll sideways for more" tabindex="0">
+        <a class="post" href="blog-ads-in-ai-answers-2027.html"><span class="meta">Paid + AI · 5 min</span><h3>Ads Have Entered the AI Answer: What ChatGPT and Google AI Mode Ads Mean for You</h3><p>ChatGPT Ads hit a $1B run rate in under 200 days. What small businesses should know, and how to tell if you’re ready.</p><span class="more" aria-hidden="true">Read →</span></a>
+        <a class="post" href="blog-human-made-trust-2027.html"><span class="meta">Brand &amp; Trust · 5 min</span><h3>Human-Made Is the New Premium: How to Win Trust When Everyone Sounds Like AI</h3><p>People say AI-generated marketing makes them trust brands less. Why being real is your edge, and how to use AI without losing it.</p><span class="more" aria-hidden="true">Read →</span></a>
+        <a class="post" href="blog-ada-title-ii-2027-deadline.html"><span class="meta">Accessibility · 5 min</span><h3>The April 2027 Accessibility Deadline: What Public Entities and Their Vendors Need to Know</h3><p>WCAG 2.1 AA by April 26, 2027. Who’s covered, the pending lawsuit, and why it’s a finish line you can reach.</p><span class="more" aria-hidden="true">Read →</span></a>
+        <a class="post" href="blog-agentic-search-2027.html"><span class="meta">AI Search · 2027 · 5 min</span><h3>Agentic Search Is Here: How to Get Chosen When AI Agents Do the Shopping</h3><p>AI agents now compare, book, and buy for customers. What Google’s new agentic search means for your business, plus a readiness checklist.</p><span class="more" aria-hidden="true">Read →</span></a>
+        <a class="post" href="blog-organic-vs-paid-aeo.html"><span class="meta">SEO + Paid · 5 min</span><h3>Organic vs. Paid in 2026: How to Get Found Now That AEO Is on the Rise</h3><p>AI Overviews cut organic clicks while paid gets a lift. How to split your budget, with real 2026 CTR data.</p><span class="more" aria-hidden="true">Read →</span></a>
+        <a class="post" href="blog-ai-job-market.html"><span class="meta">AI &amp; Work · 5 min</span><h3>How AI Is Changing the Job Market (and What It Means for Your Team)</h3><p>The 2026 data behind the headlines, which skills are rising, and a five-step plan to prepare your team.</p><span class="more" aria-hidden="true">Read →</span></a>
+        <a class="post" href="blog-wcag-compliance-cost.html"><span class="meta">Accessibility · 8 min</span><h3>What WCAG Compliance Actually Costs Small Businesses</h3><p>ADA lawsuits targeting small business websites are rising. What to know before it becomes your problem.</p><span class="more" aria-hidden="true">Read →</span></a>
+        <a class="post" href="blog-google-ads-not-converting.html"><span class="meta">Paid Media · 7 min</span><h3>Why Your Google Ads Aren’t Converting (It’s Probably Not the Ad)</h3><p>Most paid media problems start long before someone clicks. A landing page audit checklist for better ROAS.</p><span class="more" aria-hidden="true">Read →</span></a>
+        <a class="post" href="blog-higher-ed-seo-strategy.html"><span class="meta">SEO · 7 min</span><h3>The SEO Strategy Behind a Top-Ranked University Graduate Program</h3><p>How technical SEO, content strategy, and accessibility drove qualified enrollment traffic.</p><span class="more" aria-hidden="true">Read →</span></a>
       </div>
     </div>
   </section>
@@ -898,6 +916,26 @@ footer a:hover{color:var(--rose)}
       }
     })();
   }
+
+  // Blog carousel
+  (() => {
+    const track = document.getElementById('posts'); if (!track) return;
+    const cards = [...track.querySelectorAll('.post')];
+    const [prev, next] = document.querySelectorAll('.carousel-btn');
+    const count = document.getElementById('posts-count');
+    const step = () => { const c = cards[0].getBoundingClientRect(); return c.width + parseFloat(getComputedStyle(track).columnGap || 16); };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max;
+      const per = Math.max(1, Math.round(track.clientWidth / step()));
+      const first = Math.min(cards.length, Math.round(track.scrollLeft / step()) + 1);
+      const last = Math.min(cards.length, first + per - 1);
+      count.textContent = per >= cards.length ? '' : (first === last ? `${first} of ${cards.length}` : `${first}–${last} of ${cards.length}`);
+    };
+    [prev, next].forEach(b => b.addEventListener('click', () => track.scrollBy({left: step() * +b.dataset.dir, behavior: reduce ? 'auto' : 'smooth'})));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), {passive:true});
+    addEventListener('resize', update); update();
+  })();
 
   // Formspree submit helper
   const FORMSPREE = 'https://formspree.io/f/mdajewld';
