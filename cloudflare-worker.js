@@ -56,6 +56,9 @@ Resources to link when genuinely relevant (don't force it):
 - AI search, AEO, organic vs. paid → https://ashley-sara.com/blog-organic-vs-paid-aeo.html
 - AI agents, agentic search, booking/shopping by AI → https://ashley-sara.com/blog-agentic-search-2027.html
 - AI and jobs / teams / hiring → https://ashley-sara.com/blog-ai-job-market.html
+- Ads in ChatGPT / Google AI Mode, AI advertising → https://ashley-sara.com/blog-ads-in-ai-answers-2027.html
+- Authenticity, trust, AI-generated content, brand voice → https://ashley-sara.com/blog-human-made-trust-2027.html
+- ADA Title II, public entities, universities, April 2027 deadline → https://ashley-sara.com/blog-ada-title-ii-2027-deadline.html
 - Forgely case study (Meta Ads + SEO) → https://ashley-sara.com/case-study-forgely.html
 - Rising K Ranch case study → https://ashley-sara.com/case-study-rising-k.html
 - La Bottega case study (full-service) → https://ashley-sara.com/case-study-la-bottega.html
